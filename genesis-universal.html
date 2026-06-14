@@ -1474,9 +1474,6 @@ footer { border-top: 1px solid var(--border); padding: 80px 0 40px; background: 
   .chat-window { right: 12px !important; left: 12px !important; width: auto !important; bottom: 90px !important; }
   .chat-bubble { bottom: 80px !important; }
 
-  /* Music player on mobile */
-  #music-player { bottom: 76px !important; right: 8px !important; left: 8px !important; width: auto !important; }
-
   /* Lightbox arrows on mobile */
   .lightbox-arrow.prev { left: 8px !important; }
   .lightbox-arrow.next { right: 8px !important; }
@@ -1515,121 +1512,6 @@ footer { border-top: 1px solid var(--border); padding: 80px 0 40px; background: 
 }
 #admin-sidebar-overlay.active { display: block; }
 
-/* ─── MUSIC PLAYER ──────────────────────────────────────────────────────── */
-#music-player {
-  position: fixed; bottom: 110px; right: 24px; width: 320px; z-index: 500;
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  display: none; flex-direction: column;
-  animation: slideDown 0.35s ease;
-}
-#music-player.open { display: flex; }
-.music-header {
-  background: linear-gradient(135deg, #1a1a2e, var(--navy));
-  padding: 16px 20px; display: flex; align-items: center; gap: 14px;
-  border-bottom: 1px solid var(--border);
-}
-.music-vinyl {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: linear-gradient(135deg, #111, #333);
-  border: 4px solid #222; display: flex; align-items: center; justify-content: center;
-  font-size: 18px; position: relative; flex-shrink: 0;
-  transition: transform 0.1s linear;
-}
-.music-vinyl::after {
-  content: ''; position: absolute; width: 10px; height: 10px;
-  border-radius: 50%; background: var(--gold);
-  box-shadow: 0 0 0 2px #111;
-}
-.music-vinyl.spinning { animation: spin 3s linear infinite; }
-.music-title-area { flex: 1; min-width: 0; }
-.music-track-name {
-  font-size: 13px; font-weight: 700; color: var(--text);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.music-artist { font-size: 11px; color: var(--text2); margin-top: 2px; }
-.music-close-btn {
-  background: none; border: none; color: var(--text2); cursor: pointer;
-  font-size: 18px; padding: 4px; transition: color var(--transition); flex-shrink: 0;
-}
-.music-close-btn:hover { color: var(--text); }
-.music-progress-area { padding: 12px 20px 4px; }
-.music-progress-bar {
-  width: 100%; height: 4px; background: var(--border); border-radius: 2px;
-  overflow: hidden; cursor: pointer; position: relative;
-}
-.music-progress-fill {
-  height: 100%; background: var(--gold); border-radius: 2px;
-  transition: width 0.5s linear; width: 0%;
-}
-.music-times { display: flex; justify-content: space-between; font-size: 10px; color: var(--text2); margin-top: 6px; }
-.music-controls {
-  display: flex; align-items: center; justify-content: center; gap: 16px;
-  padding: 12px 20px;
-}
-.music-ctrl-btn {
-  background: none; border: none; color: var(--text2); cursor: pointer;
-  font-size: 18px; padding: 6px; border-radius: 50%;
-  transition: all var(--transition); width: 36px; height: 36px;
-  display: flex; align-items: center; justify-content: center;
-}
-.music-ctrl-btn:hover { color: var(--gold); background: rgba(212,175,55,0.1); }
-.music-play-btn {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: var(--gold); color: var(--black);
-  border: none; cursor: pointer; font-size: 18px;
-  display: flex; align-items: center; justify-content: center;
-  transition: all var(--transition); box-shadow: 0 4px 16px rgba(212,175,55,0.4);
-}
-.music-play-btn:hover { background: var(--gold-light); transform: scale(1.08); }
-.music-volume-row {
-  display: flex; align-items: center; gap: 10px; padding: 4px 20px 12px;
-}
-.music-vol-icon { font-size: 14px; color: var(--text2); cursor: pointer; }
-.music-vol-slider {
-  flex: 1; height: 4px; -webkit-appearance: none; appearance: none;
-  background: var(--border); border-radius: 2px; outline: none; cursor: pointer;
-}
-.music-vol-slider::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 14px; height: 14px;
-  background: var(--gold); border-radius: 50%; cursor: pointer;
-}
-/* Playlist */
-.music-playlist { max-height: 200px; overflow-y: auto; border-top: 1px solid var(--border); }
-.music-playlist::-webkit-scrollbar { width: 3px; }
-.music-playlist::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
-.music-playlist-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 20px; cursor: pointer; transition: background var(--transition);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-.music-playlist-item:hover { background: rgba(212,175,55,0.06); }
-.music-playlist-item.active { background: rgba(212,175,55,0.1); }
-.music-playlist-item.active .music-pl-name { color: var(--gold); }
-.music-pl-num { font-size: 11px; color: var(--text2); width: 16px; text-align: center; flex-shrink: 0; }
-.music-pl-name { font-size: 12px; font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.music-pl-dur { font-size: 11px; color: var(--text2); flex-shrink: 0; }
-.music-pl-del { background: none; border: none; color: transparent; cursor: pointer; font-size: 12px; padding: 2px 6px; border-radius: var(--radius); flex-shrink: 0; }
-.music-playlist-item:hover .music-pl-del { color: #EF4444; }
-/* Add track */
-.music-add-area {
-  padding: 12px 20px; border-top: 1px solid var(--border);
-  display: flex; gap: 8px; align-items: center;
-}
-.music-add-label {
-  flex: 1; padding: 10px 14px; background: var(--bg); border: 1px dashed var(--border);
-  border-radius: var(--radius); font-size: 12px; color: var(--text2);
-  cursor: pointer; text-align: center; transition: all var(--transition);
-}
-.music-add-label:hover { border-color: var(--gold); color: var(--gold); }
-/* Mini indicator in page when music is playing */
-.music-mini-bar {
-  position: fixed; bottom: 78px; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  z-index: 499; display: none; animation: pulse 1.5s ease-in-out infinite;
-}
-.music-mini-bar.playing { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -2583,52 +2465,7 @@ footer { border-top: 1px solid var(--border); padding: 80px 0 40px; background: 
 
 
 <!-- CHAT SUPPORT -->
-<!-- MUSIC PLAYER -->
-<div id="music-player">
-  <div class="music-header">
-    <div class="music-vinyl" id="music-vinyl">🎵</div>
-    <div class="music-title-area">
-      <div class="music-track-name" id="music-track-name">Aucune piste</div>
-      <div class="music-artist" id="music-artist">Ajoutez vos musiques</div>
-    </div>
-    <button class="music-close-btn" onclick="toggleMusicPlayer()">✕</button>
-  </div>
-  <div class="music-progress-area">
-    <div class="music-progress-bar" id="music-progress-bar" onclick="seekMusic(event)">
-      <div class="music-progress-fill" id="music-progress-fill"></div>
-    </div>
-    <div class="music-times">
-      <span id="music-current-time">0:00</span>
-      <span id="music-duration">0:00</span>
-    </div>
-  </div>
-  <div class="music-controls">
-    <button class="music-ctrl-btn" onclick="shufflePlaylist()" title="Aléatoire" id="music-shuffle-btn">🔀</button>
-    <button class="music-ctrl-btn" onclick="prevTrack()" title="Précédent">⏮</button>
-    <button class="music-play-btn" id="music-play-btn" onclick="togglePlay()">▶</button>
-    <button class="music-ctrl-btn" onclick="nextTrack()" title="Suivant">⏭</button>
-    <button class="music-ctrl-btn" onclick="toggleRepeat()" title="Répéter" id="music-repeat-btn">🔁</button>
-  </div>
-  <div class="music-volume-row">
-    <span class="music-vol-icon" onclick="toggleMute()">🔊</span>
-    <input type="range" class="music-vol-slider" id="music-vol" min="0" max="100" value="80" oninput="setVolume(this.value)" />
-    <span style="font-size:11px;color:var(--text2)" id="music-vol-label">80%</span>
-  </div>
-  <div class="music-playlist" id="music-playlist-container">
-    <div style="padding:24px;text-align:center;color:var(--text2)">
-      <div style="font-size:32px;margin-bottom:8px">🎵</div>
-      <p style="font-size:13px;font-weight:600;margin-bottom:4px">Playlist vide</p>
-      <p style="font-size:11px">Ajoutez jusqu&#39;à 20 musiques de votre téléphone</p>
-    </div>
-  </div>
-  <div class="music-add-area">
-    <label class="music-add-label" for="music-file-input">
-      <input type="file" id="music-file-input" accept="audio/*" multiple style="display:none" onchange="addMusicFiles(this)" />
-      ➕ Ajouter des musiques (max 20)
-    </label>
-  </div>
-</div>
-<div class="music-mini-bar" id="music-mini-bar"></div>
+
 
 <!-- MOBILE BOTTOM NAVIGATION -->
 <div id="mobile-bottom-nav">
@@ -2646,9 +2483,7 @@ footer { border-top: 1px solid var(--border); padding: 80px 0 40px; background: 
     <button class="bottom-nav-btn" onclick="navigate('account');updateBottomNav(this)" id="bnav-account">
       <span class="icon">👤</span>Compte
     </button>
-    <button class="bottom-nav-btn" onclick="toggleMusicPlayer()" id="bnav-music">
-      <span class="icon" id="bnav-music-icon">🎵</span>Musique
-    </button>
+
   </div>
 </div>
 
@@ -3563,23 +3398,26 @@ function navigate(page) {
   const el = document.getElementById('page-'+page);
   if(el) {
     el.style.display = 'block';
-    el.scrollIntoView? window.scrollTo(0,0) : null;
+    window.scrollTo(0, 0);
     currentPage = page;
   }
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
   const navEl = document.getElementById('nav-'+page);
   if(navEl) navEl.classList.add('active');
+
+  // ── Admin mobile toggle
+  const adminToggle = document.getElementById('admin-sidebar-toggle');
+  if(adminToggle) adminToggle.style.display = (page === 'admin' && window.innerWidth <= 768) ? 'flex' : 'none';
+
+  // ── Bottom nav active state
+  const bnavMap = {home:'bnav-home', shop:'bnav-shop', account:'bnav-account'};
+  document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
+  const bnavId = bnavMap[page];
+  if(bnavId) { const b = document.getElementById(bnavId); if(b) b.classList.add('active'); }
+
+  // ── Page-specific init
   if(page === 'admin') {
-    // Admin is independent — doesn't require client login
-    // Reset login state each time admin page is opened fresh
-    const dash = document.getElementById('admin-dashboard');
-    const login = document.getElementById('admin-login');
-    if(dash && login) {
-      // If dashboard already unlocked, keep it open; else show login
-      if(dash.style.display === 'none' && login.style.display !== 'none') {
-        // already on login — fine
-      }
-    }
+    initAdminPanel();
   }
   if(page === 'shop') { renderProductsGrid(); }
   if(page === 'checkout') renderCheckout();
@@ -4598,8 +4436,7 @@ function adminFail(step, msg) {
   errEl.style.display = 'block';
   // Shake animation
   const card = document.querySelector('#admin-login .auth-card');
-  card.style.animation = 'none';
-  setTimeout(() => { card.style.animation = 'shake 0.4s ease'; }, 10);
+  if(card) { card.style.animation = 'none'; setTimeout(() => { card.style.animation = 'shake 0.4s ease'; }, 10); }
   if(adminFailCount >= MAX_ATTEMPTS) triggerLockout();
 }
 
@@ -4686,8 +4523,17 @@ function adminStep3() {
     return;
   }
   // SUCCESS — unlock dashboard
-  document.getElementById('admin-login').style.display = 'none';
-  document.getElementById('admin-dashboard').style.display = 'block';
+  const adminLoginEl = document.getElementById('admin-login');
+  const adminDashEl  = document.getElementById('admin-dashboard');
+  if(adminLoginEl) adminLoginEl.style.display = 'none';
+  if(adminDashEl)  adminDashEl.style.display  = 'block';
+  // Reset step dots
+  document.getElementById('step-dot-1').style.background = 'var(--gold)';
+  document.getElementById('step-dot-2').style.background = 'var(--gold)';
+  document.getElementById('step-dot-3').style.background = 'var(--gold)';
+  // Make sure first tab is active
+  const firstTab = document.querySelector('#admin-dashboard .admin-nav-item');
+  if(firstTab) firstTab.classList.add('active');
   renderAdminOverview();
   showNotif('Accès accordé. Bienvenue Administrateur 🔓', 'success', 4000);
 }
@@ -4702,12 +4548,26 @@ function adminLogin() {
   adminStep1();
 }
 
-function renderAdminPanel() {
-  // Already in the HTML
+function initAdminPanel() {
+  // Show admin login by default; dashboard is hidden until auth passed
+  const login = document.getElementById('admin-login');
+  const dash  = document.getElementById('admin-dashboard');
+  if(!login || !dash) return;
+  // If dashboard already unlocked in this session, keep it
+  if(dash.style.display === 'block') return;
+  // Otherwise show login
+  login.style.display = 'flex';
+  dash.style.display  = 'none';
+  // Reset step UI to step 1
+  document.getElementById('admin-step-1').style.display = 'block';
+  document.getElementById('admin-step-2').style.display = 'none';
+  document.getElementById('admin-step-3').style.display = 'none';
+  document.getElementById('admin-lockout').style.display = 'none';
 }
+function renderAdminPanel() { initAdminPanel(); }
 
 function switchAdminTab(tab, el) {
-  document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+  document.querySelectorAll('#admin-dashboard .admin-nav-item').forEach(i => i.classList.remove('active'));
   if(el) el.classList.add('active');
   const main = document.getElementById('admin-main-content');
   if(!main) return;
@@ -4953,11 +4813,11 @@ function saveEditProduct(id) {
   const p = products.find(x => x.id === id);
   if(!p) return;
   p.name  = document.getElementById('ep-name').value || p.name;
-  p.price = parseFloat(document.getElementById(ep-price).value) || p.price;
-  p.desc  = document.getElementById(ep-desc).value;
-  p.category = document.getElementById(ep-cat).value;
-  p.stock = parseInt(document.getElementById(ep-stock).value) || p.stock;
-  p.badge = document.getElementById(ep-badge).value || null;
+  p.price = parseFloat(document.getElementById('ep-price').value) || p.price;
+  p.desc  = document.getElementById('ep-desc').value;
+  p.category = document.getElementById('ep-cat').value;
+  p.stock = parseInt(document.getElementById('ep-stock').value) || p.stock;
+  p.badge = document.getElementById('ep-badge').value || null;
   p.verse = document.getElementById('ep-verse').value || p.verse;
   // Save sizes
   const editSizes = [];
@@ -6245,7 +6105,7 @@ function updateBnavCartBadge() {
   }
 }
 
-// Patch updateCartUI to also update bottom nav badge
+// Update bottom nav cart badge on cart change
 const _origUpdateCartUI = updateCartUI;
 updateCartUI = function() {
   _origUpdateCartUI();
@@ -6268,248 +6128,9 @@ function closeAdminSidebar() {
   if(overlay) overlay.classList.remove('active');
 }
 
-// Show/hide admin toggle button when on admin page
-const _origNavigate = navigate;
-navigate = function(page) {
-  _origNavigate(page);
-  const toggle = document.getElementById('admin-sidebar-toggle');
-  if(toggle) {
-    toggle.style.display = (page === 'admin' && window.innerWidth <= 768) ? 'flex' : 'none';
-  }
-  // Update bottom nav active state
-  const map = {home:'bnav-home', shop:'bnav-shop', account:'bnav-account'};
-  document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
-  if(map[page]) {
-    const btn = document.getElementById(map[page]);
-    if(btn) btn.classList.add('active');
-  }
-};
+// navigate wrapper removed — logic merged into main navigate function
 
-/* ═══════════════════════════════════════════════════════════════
-   MUSIC PLAYER SYSTEM
-   - Supports up to 20 audio files from device
-   - Vinyl spin animation, progress bar, volume, shuffle, repeat
-═══════════════════════════════════════════════════════════════ */
-const MAX_TRACKS = 20;
-let musicPlaylist = []; // [{name, file: File object, url: blob URL, duration}]
-let musicCurrentIdx = 0;
-let musicIsPlaying = false;
-let musicIsRepeat = false;
-let musicIsShuffle = false;
-let musicIsMuted = false;
-let musicAudio = new Audio();
-let musicProgressInterval = null;
 
-// Setup audio events
-musicAudio.addEventListener('ended', function() {
-  if(musicIsRepeat) {
-    musicAudio.currentTime = 0;
-    musicAudio.play();
-  } else {
-    nextTrack();
-  }
-});
-musicAudio.addEventListener('loadedmetadata', function() {
-  document.getElementById('music-duration').textContent = formatTime(musicAudio.duration);
-  renderPlaylist();
-});
-musicAudio.addEventListener('play', function() {
-  musicIsPlaying = true;
-  document.getElementById('music-play-btn').textContent = '⏸';
-  document.getElementById('music-vinyl').classList.add('spinning');
-  document.getElementById('music-mini-bar').classList.add('playing');
-  document.getElementById('bnav-music-icon').textContent = '🎶';
-  startProgressUpdate();
-});
-musicAudio.addEventListener('pause', function() {
-  musicIsPlaying = false;
-  document.getElementById('music-play-btn').textContent = '▶';
-  document.getElementById('music-vinyl').classList.remove('spinning');
-  document.getElementById('music-mini-bar').classList.remove('playing');
-  document.getElementById('bnav-music-icon').textContent = '🎵';
-  stopProgressUpdate();
-});
-
-function toggleMusicPlayer() {
-  const player = document.getElementById('music-player');
-  player.classList.toggle('open');
-}
-
-function addMusicFiles(input) {
-  const files = Array.from(input.files);
-  const slots = MAX_TRACKS - musicPlaylist.length;
-  if(slots <= 0) { showNotif('Maximum 20 pistes atteint !', 'error'); return; }
-  const toAdd = files.slice(0, slots);
-  toAdd.forEach(function(file) {
-    if(!file.type.startsWith('audio/')) return;
-    const url = URL.createObjectURL(file);
-    // Get duration
-    const tempAudio = new Audio(url);
-    tempAudio.addEventListener('loadedmetadata', function() {
-      const track = { name: file.name.replace(/\.[^/.]+$/, ''), file: file, url: url, duration: tempAudio.duration };
-      musicPlaylist.push(track);
-      renderPlaylist();
-      if(musicPlaylist.length === 1) loadTrack(0);
-      showNotif('"' + track.name + '" ajoutée à la playlist 🎵', 'success', 2500);
-    });
-  });
-  input.value = '';
-}
-
-function loadTrack(idx) {
-  if(idx < 0 || idx >= musicPlaylist.length) return;
-  musicCurrentIdx = idx;
-  const track = musicPlaylist[idx];
-  musicAudio.src = track.url;
-  document.getElementById('music-track-name').textContent = track.name;
-  document.getElementById('music-artist').textContent = 'Piste ' + (idx + 1) + ' / ' + musicPlaylist.length;
-  document.getElementById('music-progress-fill').style.width = '0%';
-  document.getElementById('music-current-time').textContent = '0:00';
-  document.getElementById('music-duration').textContent = formatTime(track.duration || 0);
-  renderPlaylist();
-  if(musicIsPlaying) { musicAudio.play().catch(function(){}); }
-}
-
-function togglePlay() {
-  if(musicPlaylist.length === 0) { showNotif('Ajoutez des musiques d\'abord 🎵', 'info'); return; }
-  if(musicIsPlaying) { musicAudio.pause(); }
-  else { musicAudio.play().catch(function(){}); }
-}
-
-function nextTrack() {
-  if(musicPlaylist.length === 0) return;
-  let next;
-  if(musicIsShuffle) {
-    next = Math.floor(Math.random() * musicPlaylist.length);
-  } else {
-    next = (musicCurrentIdx + 1) % musicPlaylist.length;
-  }
-  loadTrack(next);
-  if(musicIsPlaying) musicAudio.play().catch(function(){});
-}
-
-function prevTrack() {
-  if(musicPlaylist.length === 0) return;
-  if(musicAudio.currentTime > 3) { musicAudio.currentTime = 0; return; }
-  const prev = (musicCurrentIdx - 1 + musicPlaylist.length) % musicPlaylist.length;
-  loadTrack(prev);
-  if(musicIsPlaying) musicAudio.play().catch(function(){});
-}
-
-function toggleRepeat() {
-  musicIsRepeat = !musicIsRepeat;
-  const btn = document.getElementById('music-repeat-btn');
-  btn.style.color = musicIsRepeat ? 'var(--gold)' : '';
-  showNotif(musicIsRepeat ? 'Répétition activée 🔁' : 'Répétition désactivée', 'info', 1500);
-}
-
-function shufflePlaylist() {
-  musicIsShuffle = !musicIsShuffle;
-  const btn = document.getElementById('music-shuffle-btn');
-  btn.style.color = musicIsShuffle ? 'var(--gold)' : '';
-  showNotif(musicIsShuffle ? 'Lecture aléatoire activée 🔀' : 'Lecture aléatoire désactivée', 'info', 1500);
-}
-
-function setVolume(val) {
-  musicAudio.volume = val / 100;
-  document.getElementById('music-vol-label').textContent = val + '%';
-  const icon = document.querySelector('.music-vol-icon');
-  if(icon) icon.textContent = val == 0 ? '🔇' : val < 40 ? '🔉' : '🔊';
-}
-
-function toggleMute() {
-  musicIsMuted = !musicIsMuted;
-  musicAudio.muted = musicIsMuted;
-  const icon = document.querySelector('.music-vol-icon');
-  if(icon) icon.textContent = musicIsMuted ? '🔇' : '🔊';
-}
-
-function seekMusic(event) {
-  const bar = document.getElementById('music-progress-bar');
-  const rect = bar.getBoundingClientRect();
-  const pct = (event.clientX - rect.left) / rect.width;
-  if(musicAudio.duration) {
-    musicAudio.currentTime = pct * musicAudio.duration;
-  }
-}
-
-function startProgressUpdate() {
-  stopProgressUpdate();
-  musicProgressInterval = setInterval(function() {
-    if(musicAudio.duration) {
-      const pct = (musicAudio.currentTime / musicAudio.duration) * 100;
-      document.getElementById('music-progress-fill').style.width = pct + '%';
-      document.getElementById('music-current-time').textContent = formatTime(musicAudio.currentTime);
-    }
-  }, 500);
-}
-
-function stopProgressUpdate() {
-  if(musicProgressInterval) clearInterval(musicProgressInterval);
-  musicProgressInterval = null;
-}
-
-function formatTime(secs) {
-  if(!secs || isNaN(secs)) return '0:00';
-  const m = Math.floor(secs / 60);
-  const s = Math.floor(secs % 60);
-  return m + ':' + (s < 10 ? '0' : '') + s;
-}
-
-function removeTrack(idx) {
-  const track = musicPlaylist[idx];
-  if(idx === musicCurrentIdx && musicIsPlaying) {
-    musicAudio.pause();
-    musicIsPlaying = false;
-  }
-  URL.revokeObjectURL(track.url);
-  musicPlaylist.splice(idx, 1);
-  if(musicPlaylist.length === 0) {
-    musicAudio.src = '';
-    document.getElementById('music-track-name').textContent = 'Aucune piste';
-    document.getElementById('music-artist').textContent = 'Ajoutez vos musiques';
-    document.getElementById('music-progress-fill').style.width = '0%';
-  } else {
-    if(idx <= musicCurrentIdx) musicCurrentIdx = Math.max(0, musicCurrentIdx - 1);
-    loadTrack(musicCurrentIdx);
-  }
-  renderPlaylist();
-}
-
-function renderPlaylist() {
-  const container = document.getElementById('music-playlist-container');
-  if(!container) return;
-  if(musicPlaylist.length === 0) {
-    container.innerHTML = '<div style="padding:24px;text-align:center;color:var(--text2)">'
-      + '<div style="font-size:32px;margin-bottom:8px">🎵</div>'
-      + '<p style="font-size:13px;font-weight:600;margin-bottom:4px">Playlist vide</p>'
-      + '<p style="font-size:11px">Ajoutez jusqu&#39;à 20 musiques de votre téléphone</p>'
-      + '</div>';
-    return;
-  }
-  container.innerHTML = musicPlaylist.map(function(track, i) {
-    const isActive = i === musicCurrentIdx;
-    return '<div class="music-playlist-item' + (isActive ? ' active' : '') + '" onclick="loadTrackAndPlay(' + i + ')">'
-      + '<span class="music-pl-num">' + (isActive && musicIsPlaying ? '▶' : (i + 1)) + '</span>'
-      + '<span class="music-pl-name" title="' + track.name + '">' + track.name + '</span>'
-      + '<span class="music-pl-dur">' + formatTime(track.duration) + '</span>'
-      + '<button class="music-pl-del" onclick="event.stopPropagation();removeTrack(' + i + ')" title="Supprimer">✕</button>'
-      + '</div>';
-  }).join('');
-  // Update add label with count
-  const addLabel = document.querySelector('.music-add-label');
-  if(addLabel) {
-    const remaining = MAX_TRACKS - musicPlaylist.length;
-    addLabel.childNodes[addLabel.childNodes.length - 1].textContent = '➕ Ajouter (' + musicPlaylist.length + '/' + MAX_TRACKS + ')';
-    const input = document.getElementById('music-file-input');
-    if(input) input.disabled = remaining <= 0;
-  }
-}
-
-function loadTrackAndPlay(idx) {
-  loadTrack(idx);
-  musicAudio.play().catch(function(){});
-}
 
 // Show home by default
 navigate('home');
